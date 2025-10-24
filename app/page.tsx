@@ -1,12 +1,31 @@
-import React from "react";
+"use client";
+import React, { useEffect, useRef } from "react";
+import gsap from "gsap";
+import { useGSAP } from "@gsap/react";
 
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import ReactLenis from "lenis/react";
+import Hero from "@/app/sections/Hero";
+
+gsap.registerPlugin(ScrollTrigger);
 const Home = () => {
+  const lenisRef = useRef(null);
+  useEffect(() => {
+    function update(time) {
+      lenisRef.current?.lenis?.raf(time * 1000);
+    }
+
+    gsap.ticker.add(update);
+
+    return () => gsap.ticker.remove(update);
+  }, []);
   return (
-    <div>
-      Home
-      <div className='h-dvh w-full' />
-      <div className='h-dvh w-full' />
-    </div>
+    <ReactLenis root options={{ autoRaf: false }} ref={lenisRef}>
+      <div>
+        <Hero />
+        <div className='h-dvh' />
+      </div>
+    </ReactLenis>
   );
 };
 export default Home;

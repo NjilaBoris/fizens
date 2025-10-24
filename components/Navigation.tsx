@@ -40,15 +40,14 @@ const Navigation = () => {
           </span>
           <nav className='hidden rounded-full  xl:flex items-center group  justify-center bg-gray-5 font-normal gap-6 p-3'>
             {items.map((item, index) => (
-              <>
+              <div key={index}>
                 <div className='w-2 h-2 bg-primary rounded-full' />
                 <Link
                   href={item.href}
-                  key={index}
                   className='flex items-center hover:text-primary-100 text-gray-90 justify-center'>
                   {item.Name}
                 </Link>
-              </>
+              </div>
             ))}
           </nav>
           <button className='hidden z-5 xl:flex bg-primary text-white px-4 py-2 rounded-full'>
